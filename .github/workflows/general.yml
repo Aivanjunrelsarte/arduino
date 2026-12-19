@@ -8,7 +8,7 @@ on:
         required: true
         type: choice
         options:
-          - esp32:esp32:esp32
+          - esp32:esp32:esp32:PartitionScheme=noota_ffat
           - esp32:esp32:esp32s3:FlashSize=16M,FlashMode=qio,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB
           - esp32:esp32:esp32c3
           - esp32:esp32:esp32s2
